@@ -50,9 +50,9 @@ const About = () => (
             src="/images/optimized/hero.jpg"
             alt="Cagri Can Saracaydin"
             className="about__portrait"
-            width="877"
-            height="812"
-            webpSrcSet="/images/optimized/hero-small.webp 400w, /images/optimized/hero-medium.webp 800w, /images/optimized/hero.webp 877w"
+            width="800"
+            height="800"
+            webpSrcSet="/images/optimized/hero-small.webp 400w, /images/optimized/hero-medium.webp 640w, /images/optimized/hero.webp 800w"
             sizes="(max-width: 480px) calc(100vw - 58px), 420px"
             priority
           />
