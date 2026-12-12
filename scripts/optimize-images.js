@@ -16,7 +16,7 @@ const sharp = require('sharp');
 const fs = require('fs').promises;
 const path = require('path');
 
-const IMAGE_DIR = path.join(__dirname, '../public/images/media');
+const IMAGE_DIR = path.join(__dirname, '../source-images');
 const OUTPUT_DIR = path.join(__dirname, '../public/images/optimized');
 
 // Image quality settings

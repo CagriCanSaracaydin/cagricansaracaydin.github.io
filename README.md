@@ -31,7 +31,7 @@ Portfolio content is stored directly in the components under `src/components/`. 
 
 Components serve committed assets from `public/images/optimized/` through `OptimizedImage`. To replace images:
 
-1. Put PNG or JPEG source files in the ignored `public/images/media/` directory.
+1. Put PNG or JPEG source files in the ignored `source-images/` directory, which is kept outside `public/` so it is never published.
 2. Keep the existing base filenames referenced by the components.
 3. Run `node scripts/optimize-images.js`.
 4. Review and commit the regenerated files in `public/images/optimized/`.
