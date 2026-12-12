@@ -1,16 +1,19 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ArrowUpRight, Github, Layers3 } from 'lucide-react';
+import AirHockey from './AirHockey';
 import OptimizedImage from './OptimizedImage';
+import ProjectArt from './ProjectArt';
 import './Projects.css';
 
-// githubUrl, image, and organization are optional for future private or corporate projects.
+// art names a pixel-art scene in projectScenes.js; image is a fallback cover for projects without one.
+// githubUrl, art, image, and organization are optional for future private or corporate projects.
 const projects = [
   {
     id: 1,
     title: 'Search Engine C++ Project (CS300)',
     description:
       'Built a C++ search engine using data structures and algorithms to improve information retrieval speed.',
-    image: '/images/optimized/project1.png',
+    art: 'search',
     technologies: ['C++', 'Data Structures', 'Algorithms'],
     category: 'C++',
     githubUrl: 'https://github.com/CagriCanSaracaydin/Search-Engine',
@@ -21,18 +24,19 @@ const projects = [
     title: 'Electronic Air-Hockey Project (CS303)',
     description:
       'Designed a Verilog air-hockey simulation with puck movement, LEDs, and seven-segment score displays.',
-    image: '/images/optimized/project2.png',
+    art: 'hockey',
     technologies: ['Verilog HDL', 'Digital Systems', 'Hardware Design'],
     category: 'Verilog HDL',
     githubUrl: 'https://github.com/CagriCanSaracaydin/Digi-Hockey-Verilog',
     featured: true,
+    playable: true,
   },
   {
     id: 3,
     title: 'Open-Source Project Whisky',
     description:
       'Contributed over 100 English-to-Turkish translations to the open-source Whisky app.',
-    image: '/images/optimized/project3.png',
+    art: 'translate',
     technologies: ['Open Source', 'Translation', 'Community'],
     category: 'Other',
     githubUrl: 'https://github.com/Whisky-App/Whisky',
@@ -43,7 +47,7 @@ const projects = [
     title: 'Data Analysis of Commodity Market',
     description:
       'Analyzed 2019–2024 commodity trends and used machine learning to explore future price movements.',
-    image: '/images/optimized/project4.png',
+    art: 'market',
     technologies: ['Python', 'Machine Learning', 'Pandas'],
     category: 'Python',
     githubUrl: 'https://github.com/CagriCanSaracaydin/Data-Analysis-of-Commodity-Market',
@@ -54,7 +58,7 @@ const projects = [
     title: 'SongSpot Backend API',
     description:
       'Built a Java API for song search, comments, and ratings backed by MongoDB.',
-    image: '/images/optimized/project5.png',
+    art: 'backend',
     technologies: ['Java', 'Spring Boot', 'MongoDB'],
     category: 'Java',
     githubUrl: 'https://github.com/CagriCanSaracaydin/SongSpot-Backend',
@@ -65,7 +69,7 @@ const projects = [
     title: 'SongSpot Frontend Android',
     description:
       'Built an Android app for exploring music and interacting with the SongSpot database.',
-    image: '/images/optimized/project6.png',
+    art: 'android',
     technologies: ['Java', 'Android SDK', 'Mobile Development'],
     category: 'Java',
     githubUrl: 'https://github.com/CagriCanSaracaydin/SongSpot-Frontend',
@@ -80,10 +84,17 @@ const projectWebpSrcSet = (src) => {
 
 function Projects({ items = projects }) {
   const [activeFilter, setActiveFilter] = useState('all');
+  const [playingId, setPlayingId] = useState(null);
+  const playButtonRef = useRef(null);
   const categories = ['all', ...new Set(items.map((project) => project.category).filter(Boolean))];
   const filteredProjects = activeFilter === 'all'
     ? items
     : items.filter((project) => project.category === activeFilter);
+
+  const closeGame = () => {
+    setPlayingId(null);
+    requestAnimationFrame(() => playButtonRef.current?.focus({ preventScroll: true }));
+  };
 
   return (
     <section id="projects" className="projects">
@@ -110,8 +121,12 @@ function Projects({ items = projects }) {
         <div className="projects__grid">
           {filteredProjects.map((project) => (
             <article key={project.id} className="projects__card">
-              <div className="projects__media">
-                {project.image ? (
+              <div className={`projects__media${playingId === project.id ? ' is-playing' : ''}`}>
+                {playingId === project.id ? (
+                  <AirHockey onClose={closeGame} />
+                ) : project.art ? (
+                  <ProjectArt scene={project.art} title={project.title} />
+                ) : project.image ? (
                   <OptimizedImage
                     src={project.image}
                     alt={project.title}
@@ -119,13 +134,29 @@ function Projects({ items = projects }) {
                     width="1024"
                     height="1024"
                     webpSrcSet={projectWebpSrcSet(project.image)}
-                    sizes="(max-width: 620px) 152px, 164px"
+                    sizes="(max-width: 620px) 164px, 176px"
                   />
                 ) : (
                   <div className="projects__media-placeholder" aria-hidden="true">
                     <Layers3 size={38} strokeWidth={1.4} />
                     <span>{project.organization || project.category || 'Project'}</span>
                   </div>
+                )}
+                {project.playable && playingId !== project.id && (
+                  <button
+                    ref={playButtonRef}
+                    type="button"
+                    className="projects__play"
+                    onClick={() => setPlayingId(project.id)}
+                    aria-label={`Play air hockey, inspired by ${project.title}`}
+                  >
+                    <svg viewBox="0 0 20 14" aria-hidden="true">
+                      <circle cx="6" cy="7" r="5" />
+                      <circle cx="6" cy="7" r="2" />
+                      <circle className="projects__play-puck" cx="16" cy="7" r="2.5" />
+                    </svg>
+                    Play
+                  </button>
                 )}
               </div>
 

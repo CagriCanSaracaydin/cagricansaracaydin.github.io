@@ -15,9 +15,9 @@ test('built portfolio renders and serves its key assets', async ({ page, request
   await expect(projects).toBeVisible();
   await projects.scrollIntoViewIfNeeded();
 
-  const projectImage = page.getByRole('img', { name: 'Search Engine C++ Project (CS300)' });
-  await expect(projectImage).toBeVisible();
-  await expect.poll(() => projectImage.evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true);
+  const projectCover = page.getByRole('img', { name: 'Search Engine C++ Project (CS300)' });
+  await expect(projectCover).toBeVisible();
+  expect(await projectCover.locator('path').count()).toBeGreaterThan(10);
 
   await expect(page.getByRole('link', { name: /view resume/i })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'cagrisaracaydin@gmail.com' }))
@@ -59,14 +59,21 @@ test('mobile loads one right-sized hero image', async ({ page }) => {
   expect(heroRequests).toEqual(['/images/optimized/hero-small.webp']);
 });
 
-test('mobile project cards load a smaller image', async ({ page }) => {
+test('project covers are inline pixel art with no image downloads', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  const projectRequests = [];
+  page.on('request', (request) => {
+    const path = new URL(request.url()).pathname;
+    if (path.startsWith('/images/optimized/project')) projectRequests.push(path);
+  });
   await page.goto('/');
 
-  const projectImage = page.getByRole('img', { name: 'Search Engine C++ Project (CS300)' });
-  await projectImage.scrollIntoViewIfNeeded();
-  await expect.poll(() => projectImage.evaluate((image) => image.currentSrc ? new URL(image.currentSrc).pathname : null))
-    .toBe('/images/optimized/project1-small.webp');
+  const cover = page.getByRole('img', { name: 'Search Engine C++ Project (CS300)' });
+  await cover.scrollIntoViewIfNeeded();
+  await expect(cover).toBeVisible();
+  expect(await cover.evaluate((node) => node.tagName.toLowerCase())).toBe('svg');
+  expect(await page.locator('.projects__art').count()).toBe(6);
+  expect(projectRequests).toEqual([]);
 });
 
 test('analytics script starts after the page load event', async ({ page }) => {

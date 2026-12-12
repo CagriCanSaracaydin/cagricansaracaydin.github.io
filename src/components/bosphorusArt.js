@@ -82,7 +82,7 @@ const cableY = (L, x) => {
 
 /* ---------------------------------------------------------------- landmarks */
 
-function dome(p, cx, base, r, squash = 0.85) {
+export function dome(p, cx, base, r, squash = 0.85) {
   for (let dx = -r; dx <= r; dx++) {
     const h = Math.round(Math.sqrt(r * r - dx * dx) * squash);
     if (h > 0) p.rect(cx + dx, base - h, 1, h, dx < 0 ? 'stoneLit' : 'stone');
@@ -90,7 +90,7 @@ function dome(p, cx, base, r, squash = 0.85) {
   return base - Math.round(r * squash);
 }
 
-function minaret(p, x, ground, height, balconies) {
+export function minaret(p, x, ground, height, balconies) {
   const top = ground - height;
   p.rect(x - 1, ground - 3, 4, 3, 'stone');
   p.rect(x, top, 1, height, 'stoneLit');
@@ -101,7 +101,7 @@ function minaret(p, x, ground, height, balconies) {
   p.px(x, top - 3, 'stoneLit');
 }
 
-function mosque(p, cx, ground, big) {
+export function mosque(p, cx, ground, big) {
   const R = big ? 8 : 6;
   const halfW = big ? 15 : 10;
   const bodyTop = ground - (big ? 6 : 4);
@@ -135,7 +135,7 @@ function mosque(p, cx, ground, big) {
   }
 }
 
-function galataTower(p, gx, ground) {
+export function galataTower(p, gx, ground) {
   p.rect(gx, ground - 12, 3, 12, 'stoneLit');
   p.rect(gx + 3, ground - 12, 4, 12, 'stone');
   [[gx + 1, 4], [gx + 4, 7], [gx + 2, 9], [gx + 4, 3]].forEach(([x, up]) => p.px(x, ground - up, 'window'));
@@ -154,8 +154,7 @@ function galataTower(p, gx, ground) {
   p.px(gx + 3, ground - 26, 'stoneLit');
 }
 
-function maidensTower(p, mx) {
-  const w = WATER - 1;
+export function maidensTower(p, mx, w = WATER - 1) {
   p.rect(mx - 6, w, 13, 1, 'stone');
   p.rect(mx - 4, w - 3, 5, 3, 'stoneLit');
   p.rect(mx + 1, w - 3, 4, 3, 'stone');
@@ -172,7 +171,7 @@ function maidensTower(p, mx) {
   p.px(mx, w - 15, 'stoneLit');
 }
 
-function ortakoyMosque(p, ox, ground) {
+export function ortakoyMosque(p, ox, ground) {
   p.rect(ox - 5, ground - 5, 5, 5, 'stoneLit');
   p.rect(ox, ground - 5, 6, 5, 'stone');
   [ox - 3, ox - 1, ox + 2].forEach((x) => { p.px(x, ground - 3, 'window'); p.px(x, ground - 2, 'window'); });
@@ -186,7 +185,7 @@ function ortakoyMosque(p, ox, ground) {
   });
 }
 
-function cypress(p, x, ground) {
+export function cypress(p, x, ground) {
   [1, 1, 2, 2, 3, 3, 3, 3, 2].forEach((w, i) => p.rect(x - Math.floor(w / 2), ground - 9 + i, w, 1, 'cypress'));
 }
 
@@ -328,8 +327,7 @@ export function renderLayers(cols, palette, isDark, makeCanvas) {
 
 /* ---------------------------------------------------------------- animated frame */
 
-function ferry(p, fx) {
-  const w = WATER;
+export function ferry(p, fx, w = WATER) {
   p.rect(fx + 1, w, 25, 2, 'hull');
   p.rect(fx + 3, w + 2, 21, 1, 'hull');
   p.rect(fx + 24, w - 1, 3, 1, 'hull');
@@ -355,7 +353,7 @@ function fishingBoat(p, bx, bob) {
   p.rect(bx + 2, w - 5, 1, 5, 'hull');
 }
 
-function gull(p, x, y, flap) {
+export function gull(p, x, y, flap) {
   p.px(x + 2, y + 1, 'ink');
   if (flap) {
     p.px(x, y, 'ink'); p.px(x + 1, y, 'ink'); p.px(x + 3, y, 'ink'); p.px(x + 4, y, 'ink');
